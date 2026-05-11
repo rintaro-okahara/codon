@@ -22,8 +22,12 @@ cmake --install llvm-project/build --prefix=llvm-project/install
 ```
 
 You can use `-DLLVM_ENABLE_PROJECTS="clang;openmp"` if you do not have `clang`
-installed on your system. We also recommend setting a local prefix during
-installation to avoid clashes with the system LLVM.
+installed on your system. Some LLVM/OpenMP configurations may also require the
+`clang` CMake target from the LLVM build itself, even if a system `clang` is
+already installed. If the CMake configuration fails while generating OpenMP test
+targets with missing `clang` target errors, rebuild LLVM with
+`-DLLVM_ENABLE_PROJECTS="clang;openmp"`. We also recommend setting a local
+prefix during installation to avoid clashes with the system LLVM.
 
 ## Build
 
